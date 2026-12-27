@@ -1,0 +1,195 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Decode | SecretPixel</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <div class="logo">🔐 SecretPixel</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/encode">Encode</a>
+        <a href="/decode">Decode</a>
+    </div>
+
+</nav>
+
+<section class="features">
+
+    <h2>EXTRACT SECRET MESSAGE</h2>
+
+    <div class="feature-card"
+         style="max-width:600px;margin:auto;">
+
+        <form action="/decode"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <!-- IMAGE UPLOAD -->
+
+            <label>Upload Encoded Image</label>
+
+            <input type="file"
+                   name="image"
+                   id="decodeImageInput"
+                   accept="image/png"
+                   required>
+
+            <!-- IMAGE PREVIEW -->
+
+            <div id="decodePreviewContainer"
+                 style="display:none;margin-top:20px;">
+
+                <h3 style="color:#00ff88;">
+                    ENCODED IMAGE PREVIEW
+                </h3>
+
+                <img id="decodeImagePreview"
+                     alt="Encoded image preview"
+                     style="max-width:100%;max-height:300px;
+                     margin-top:15px;border:1px solid #00ff88;
+                     border-radius:8px;">
+
+                <p id="decodeImageName"
+                   style="color:#00ff88;margin-top:10px;">
+                </p>
+
+            </div>
+
+            <br><br>
+
+            <!-- PASSWORD -->
+
+            <label>Enter Secret Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter the password used during encoding"
+                required
+                style="width:100%;margin-top:15px;
+                padding:15px;background:#050807;
+                color:#00ff88;border:1px solid #00ff88;
+                border-radius:5px;font-family:monospace;"
+            >
+
+            <br><br>
+
+            <button type="submit" class="btn primary">
+                EXTRACT MESSAGE
+            </button>
+
+        </form>
+
+        <!-- SUCCESS MESSAGE -->
+
+        {% if secret_message is defined %}
+
+            <div class="decode-success"
+                 style="margin-top:30px;padding:20px;
+                 border:1px solid #00ff88;
+                 background:#050807;border-radius:8px;">
+
+                <h3 class="success-heading">
+                    ✓ SECRET MESSAGE FOUND!
+                </h3>
+
+                <p style="color:white;margin-top:20px;
+                          line-height:1.8;overflow-wrap:anywhere;">
+                    {{ secret_message }}
+                </p>
+
+            </div>
+
+        {% endif %}
+
+        <!-- ERROR MESSAGES -->
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p style="color:#ff5555;margin-top:20px;">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>SecretPixel | Secure Your Message</p>
+</footer>
+
+<!-- IMAGE PREVIEW SCRIPT -->
+
+<script>
+
+    const decodeImageInput =
+        document.getElementById("decodeImageInput");
+
+    const decodePreviewContainer =
+        document.getElementById("decodePreviewContainer");
+
+    const decodeImagePreview =
+        document.getElementById("decodeImagePreview");
+
+    const decodeImageName =
+        document.getElementById("decodeImageName");
+
+    let decodePreviewURL = null;
+
+    decodeImageInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (decodePreviewURL) {
+            URL.revokeObjectURL(decodePreviewURL);
+            decodePreviewURL = null;
+        }
+
+        if (file) {
+
+            if (file.type !== "image/png") {
+                alert("Please select a PNG encoded image.");
+
+                this.value = "";
+                decodePreviewContainer.style.display = "none";
+
+                return;
+            }
+
+            decodePreviewURL = URL.createObjectURL(file);
+
+            decodeImagePreview.src = decodePreviewURL;
+
+            decodeImageName.textContent =
+                "Selected: " + file.name;
+
+            decodePreviewContainer.style.display = "block";
+
+        } else {
+
+            decodePreviewContainer.style.display = "none";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>

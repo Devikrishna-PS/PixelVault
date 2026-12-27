@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecretPixel | Image Steganography</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+    <canvas id="matrix"></canvas>
+    <nav class="navbar">
+        <div class="logo">🔐 SecretPixel</div>
+
+        <div class="nav-links">
+            <a href="/">Home</a>
+            <a href="/encode">Encode</a>
+            <a href="/decode">Decode</a>
+        </div>
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+            <p class="tagline">IMAGE STEGANOGRAPHY</p>
+
+            <h1>Hide Your Secrets<br>
+                Inside <span>Images.</span>
+            </h1>
+
+            <p class="description">
+                Protect your private messages by hiding them inside
+                ordinary images. Encode, share and decode messages
+                securely using image steganography.
+            </p>
+
+            <div class="hero-buttons">
+                <a href="/encode" class="btn primary">Hide Message</a>
+                <a href="/decode" class="btn secondary">Extract Message</a>
+            </div>
+        </div>
+
+        <div class="hero-image">
+            <div class="image-card">
+                <div class="lock-icon">🔒</div>
+                <h3>Your Message. Your Secret.</h3>
+                <p>Invisible communication through images.</p>
+                <div class="pixel-pattern">
+                    ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪
+                    ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪
+                    ▪ ▪ ▪ ▪ ▪ ▪ ▪ ▪
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="features">
+
+        <h2>What Can You Do?</h2>
+
+        <div class="feature-container">
+
+            <div class="feature-card">
+                <h3>01. Hide Messages</h3>
+                <p>Embed secret text inside an image using LSB steganography.</p>
+                <a href="/encode">Try Encoding →</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>02. Extract Messages</h3>
+                <p>Retrieve hidden messages from previously encoded images.</p>
+                <a href="/decode">Try Decoding →</a>
+            </div>
+
+            <div class="feature-card">
+                <h3>03. Secure Communication</h3>
+                <p>Use encryption to add another layer of message protection.</p>
+                <a href="/encode">Get Started →</a>
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+        <p>© 2026 SecretPixel | Image Steganography Project</p>
+        <p>Secure Your Message. Hide It in Plain Sight.</p>
+    </footer>
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,618 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Orbitron:wght@400;500;600;700;800&display=swap');
+
+:root {
+    --green: #00ff88;
+    --dark-green: #00cc66;
+    --bg: #050807;
+    --card: #0a110e;
+    --text: #d5ffe7;
+    --muted: #84998d;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Share Tech Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+/* MATRIX BACKGROUND */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: -1;
+    background:
+        linear-gradient(rgba(0,255,136,0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,255,136,0.035) 1px, transparent 1px);
+    background-size: 35px 35px;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+    background: repeating-linear-gradient(
+        transparent 0px,
+        rgba(0,255,136,0.015) 1px,
+        transparent 3px
+    );
+}
+
+/* NAVBAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 23px 8%;
+    background: rgba(5, 12, 8, 0.95);
+    border-bottom: 1px solid rgba(0,255,136,0.3);
+    box-shadow: 0 4px 25px rgba(0,255,136,0.06);
+}
+
+.logo {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--green);
+    text-shadow: 0 0 15px rgba(0,255,136,0.7);
+}
+
+.nav-links a {
+    color: #b2c9ba;
+    text-decoration: none;
+    margin-left: 32px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: var(--green);
+    text-shadow: 0 0 12px var(--green);
+}
+
+/* HERO */
+
+.hero {
+    min-height: 570px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 10%;
+    gap: 50px;
+    position: relative;
+}
+
+.hero-content {
+    max-width: 590px;
+}
+
+.tagline {
+    color: var(--green);
+    letter-spacing: 4px;
+    font-size: 13px;
+    margin-bottom: 25px;
+    text-shadow: 0 0 10px var(--green);
+}
+
+.tagline::before {
+    content: "> ";
+}
+
+h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(36px, 5vw, 57px);
+    line-height: 1.35;
+    margin-bottom: 25px;
+    color: white;
+}
+
+h1 span {
+    color: var(--green);
+    text-shadow: 0 0 20px rgba(0,255,136,0.55);
+}
+
+.description {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+/* BUTTONS */
+
+.hero-buttons {
+    display: flex;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-block;
+    padding: 15px 25px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-family: 'Share Tech Mono', monospace;
+    transition: 0.3s;
+}
+
+.primary {
+    background: var(--green);
+    color: #001a0d;
+    border: 1px solid var(--green);
+    font-weight: bold;
+    box-shadow: 0 0 15px rgba(0,255,136,0.3);
+}
+
+.primary:hover {
+    background: transparent;
+    color: var(--green);
+    box-shadow: 0 0 25px rgba(0,255,136,0.5);
+    transform: translateY(-3px);
+}
+
+.secondary {
+    border: 1px solid var(--green);
+    color: var(--green);
+}
+
+.secondary:hover {
+    background: rgba(0,255,136,0.1);
+    box-shadow: 0 0 18px rgba(0,255,136,0.3);
+    transform: translateY(-3px);
+}
+
+/* HACKER TERMINAL CARD */
+
+.hero-image {
+    width: 420px;
+    flex-shrink: 0;
+}
+
+.image-card {
+    position: relative;
+    background: linear-gradient(145deg, #0b1911, #050a07);
+    padding: 35px 25px;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    text-align: center;
+    box-shadow:
+        0 0 15px rgba(0,255,136,0.15),
+        inset 0 0 25px rgba(0,255,136,0.04);
+    animation: glow 3s infinite alternate;
+}
+
+.image-card::before {
+    content: "SYSTEM TERMINAL // SECURE";
+    display: block;
+    color: var(--green);
+    font-size: 11px;
+    letter-spacing: 2px;
+    padding-bottom: 17px;
+    border-bottom: 1px solid rgba(0,255,136,0.3);
+    margin-bottom: 30px;
+}
+
+.lock-icon {
+    font-size: 65px;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 12px var(--green));
+}
+
+.image-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 17px;
+    color: var(--green);
+    margin-bottom: 15px;
+}
+
+.image-card p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.pixel-pattern {
+    color: var(--green);
+    line-height: 2.5;
+    margin-top: 25px;
+    letter-spacing: 8px;
+    text-shadow: 0 0 8px var(--green);
+    animation: flicker 2s infinite;
+}
+
+@keyframes glow {
+    from {
+        box-shadow: 0 0 10px rgba(0,255,136,0.1);
+    }
+    to {
+        box-shadow: 0 0 30px rgba(0,255,136,0.25);
+    }
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.65; }
+}
+
+/* FEATURES */
+
+.features {
+    padding: 75px 10%;
+    background: rgba(4,12,8,0.9);
+    border-top: 1px solid rgba(0,255,136,0.2);
+}
+
+.features h2 {
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 27px;
+    color: var(--green);
+    margin-bottom: 50px;
+    text-shadow: 0 0 12px rgba(0,255,136,0.4);
+}
+
+.features h2::before {
+    content: "// ";
+}
+
+.feature-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    background: linear-gradient(145deg, #0c1710, #070c09);
+    border: 1px solid rgba(0,255,136,0.25);
+    padding: 32px 27px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-7px);
+    border-color: var(--green);
+    box-shadow: 0 0 22px rgba(0,255,136,0.15);
+}
+
+.feature-card h3 {
+    font-family: 'Orbitron', sans-serif;
+    color: var(--green);
+    font-size: 15px;
+    margin-bottom: 20px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    line-height: 1.8;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
+.feature-card a {
+    color: var(--green);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.feature-card a:hover {
+    text-shadow: 0 0 12px var(--green);
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    padding: 30px 15px;
+    color: #63796b;
+    border-top: 1px solid rgba(0,255,136,0.2);
+    font-size: 12px;
+    line-height: 2.2;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 850px) {
+    .hero {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 60px 7%;
+    }
+
+    .hero-image {
+        width: 100%;
+    }
+
+    .feature-container {
+        grid-template-columns: 1fr;
+    }
+
+    .navbar {
+        padding: 20px 5%;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .nav-links a {
+        margin-left: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .navbar {
+        flex-direction: column;
+    }
+
+    .nav-links a {
+        margin: 0 8px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+    }
+
+    .btn {
+        text-align: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
+#matrix {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    opacity: 0.15;
+    pointer-events: none;
+}
+
+/* =================================
+   SECRETPIXEL - PREMIUM ANIMATIONS
+================================= */
+
+/* Smooth page entrance */
+body {
+    animation: pageEnter 0.8s ease-out;
+}
+
+@keyframes pageEnter {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Animated navbar */
+.navbar {
+    animation: slideDown 0.7s ease-out;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Navigation underline effect */
+.nav-links a {
+    position: relative;
+}
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+    width: 0;
+    height: 2px;
+    left: 0;
+    bottom: -7px;
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after {
+    width: 100%;
+}
+
+/* Glowing feature cards */
+.feature-card {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.35s ease,
+                box-shadow 0.35s ease,
+                border-color 0.35s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-9px) scale(1.015);
+    border-color: var(--green);
+    box-shadow:
+        0 0 12px rgba(0,255,136,0.25),
+        0 0 30px rgba(0,255,136,0.12);
+}
+
+/* Animated card shine */
+.feature-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -120%;
+    width: 60%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(0,255,136,0.08),
+        transparent
+    );
+    transform: skewX(-20deg);
+    transition: left 0.7s ease;
+    pointer-events: none;
+}
+
+.feature-card:hover::before {
+    left: 150%;
+}
+
+/* Button press and hover effects */
+.btn {
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.btn:active {
+    transform: scale(0.96);
+}
+
+/* Glowing form inputs */
+input:focus,
+textarea:focus {
+    outline: none;
+    border-color: #00ff88 !important;
+    box-shadow:
+        0 0 8px rgba(0,255,136,0.35),
+        0 0 18px rgba(0,255,136,0.12);
+}
+
+/* Image preview entrance */
+#previewContainer {
+    animation: previewEnter 0.5s ease;
+}
+
+@keyframes previewEnter {
+    from {
+        opacity: 0;
+        transform: scale(0.94);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+#imagePreview {
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+#imagePreview:hover {
+    transform: scale(1.02);
+    box-shadow: 0 0 18px rgba(0,255,136,0.3);
+}
+
+/* Character counter glow */
+#charCount {
+    text-shadow: 0 0 8px var(--green);
+}
+
+/* Footer hover */
+footer {
+    transition: color 0.3s ease;
+}
+
+footer:hover {
+    color: var(--green);
+}
+
+/* Better keyboard accessibility */
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--green);
+    outline-offset: 4px;
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .navbar,
+    #previewContainer {
+        animation: none;
+    }
+}
+/* SUCCESS NOTIFICATION ANIMATION */
+
+.success-heading {
+    color: var(--green);
+    animation: successGlow 1.5s infinite alternate;
+}
+
+@keyframes successGlow {
+    from {
+        text-shadow: 0 0 5px rgba(0,255,136,0.3);
+    }
+    to {
+        text-shadow: 0 0 18px rgba(0,255,136,0.9);
+    }
+}
+/* FIX DOWNLOAD BUTTON TEXT VISIBILITY */
+
+.feature-card a.btn.primary {
+    color: #001a0d !important;
+    background: var(--green);
+    font-weight: bold;
+}
+
+.feature-card a.btn.primary:hover {
+    color: var(--green) !important;
+    background: transparent;
+    border: 1px solid var(--green);
+}
+/* CUSTOM FILE UPLOAD BUTTON */
+input[type="file"] {
+    color: var(--green);
+    background: #050807;
+    border: 1px solid var(--green);
+    border-radius: 6px;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+}
+
+input[type="file"]::file-selector-button {
+    background: var(--green);
+    color: #001a0d;
+    border: none;
+    padding: 10px 18px;
+    margin-right: 15px;
+    border-radius: 4px;
+    font-family: 'Orbitron', sans-serif;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="file"]::file-selector-button:hover {
+    background: transparent;
+    color: var(--green);
+    border: 1px solid var(--green);
+}

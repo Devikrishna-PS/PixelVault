@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Encode | SecretPixel</title>
+
+    <link rel="stylesheet"
+    href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<nav class="navbar">
+    <div class="logo">🔐 SecretPixel</div>
+
+    <div class="nav-links">
+        <a href="/">Home</a>
+        <a href="/encode">Encode</a>
+        <a href="/decode">Decode</a>
+    </div>
+</nav>
+
+<section class="features">
+
+    <h2>HIDE YOUR SECRET MESSAGE</h2>
+
+    <div class="feature-card" style="max-width:600px;margin:auto;">
+
+        <form id="encodeForm" action="/encode" method="POST"
+              enctype="multipart/form-data">
+
+            <label>Select Image</label>
+
+            <input type="file"
+                   name="image"
+                   id="imageInput"
+                   accept="image/png,image/jpeg"
+                   required>
+
+            <div id="previewContainer"
+                 style="display:none;margin-top:20px;">
+
+                <h3 style="color:#00ff88;">IMAGE PREVIEW</h3>
+
+                <img id="imagePreview"
+                     alt="Selected image preview"
+                     style="max-width:100%;max-height:300px;
+                     margin-top:15px;border:1px solid #00ff88;
+                     border-radius:8px;">
+
+                <p id="imageName"
+                   style="color:#00ff88;margin-top:10px;"></p>
+
+            </div>
+
+            <br><br>
+
+            <label>Enter Secret Message</label>
+
+            <textarea
+                name="message"
+                id="messageInput"
+                placeholder="Type your secret message here..."
+                required
+                rows="5"
+                style="width:100%;margin-top:15px;padding:15px;
+                background:#050807;color:#00ff88;
+                border:1px solid #00ff88;border-radius:5px;
+                font-family:monospace;"></textarea>
+
+            <p style="text-align:right;color:#00ff88;margin-top:10px;">
+                Characters: <span id="charCount">0</span>
+            </p>
+
+            <br>
+
+            <label>Set Secret Password</label>
+
+            <input
+                type="password"
+                name="password"
+                placeholder="Enter encryption password"
+                required
+                minlength="8"
+                style="width:100%;margin-top:15px;padding:15px;
+                background:#050807;color:#00ff88;
+                border:1px solid #00ff88;border-radius:5px;
+                font-family:monospace;"
+            >
+
+            <br><br>
+
+            <button type="submit" id="hideButton" class="btn primary">
+                HIDE MESSAGE
+            </button>
+
+        </form>
+
+        <!-- SUCCESS MESSAGE AND DOWNLOAD -->
+        <div id="successBox"
+             style="display:none;margin-top:25px;padding:20px;
+             border:1px solid #00ff88;background:#050807;
+             border-radius:8px;">
+
+            <h3 class="success-heading">
+                ✓ MESSAGE SUCCESSFULLY HIDDEN!
+            </h3>
+
+            <p style="color:white;margin:15px 0;">
+                Your secret message has been encrypted and hidden inside the image.
+            </p>
+
+            <a id="downloadButton"
+               class="btn primary"
+               style="display:inline-block;text-decoration:none;">
+                DOWNLOAD ENCODED IMAGE
+            </a>
+
+        </div>
+
+        <!-- ERROR MESSAGE -->
+        <p id="errorMessage"
+           style="display:none;color:#ff5555;margin-top:20px;"></p>
+
+        <!-- FLASK FLASH MESSAGES -->
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <p style="color:#ff5555;margin-top:20px;">
+                        {{ message }}
+                    </p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+    </div>
+
+</section>
+
+<footer>
+    <p>SecretPixel | Secure Your Message</p>
+</footer>
+
+<script>
+
+    // IMAGE PREVIEW
+    const imageInput = document.getElementById("imageInput");
+    const previewContainer = document.getElementById("previewContainer");
+    const imagePreview = document.getElementById("imagePreview");
+    const imageName = document.getElementById("imageName");
+
+    let previewURL = null;
+
+    imageInput.addEventListener("change", function() {
+
+        const file = this.files[0];
+
+        if (previewURL) {
+            URL.revokeObjectURL(previewURL);
+            previewURL = null;
+        }
+
+        if (file) {
+
+            if (!["image/png", "image/jpeg"].includes(file.type)) {
+                alert("Please select a PNG or JPEG image.");
+                this.value = "";
+                previewContainer.style.display = "none";
+                return;
+            }
+
+            previewURL = URL.createObjectURL(file);
+            imagePreview.src = previewURL;
+            imageName.textContent = "Selected: " + file.name;
+            previewContainer.style.display = "block";
+
+        } else {
+            previewContainer.style.display = "none";
+        }
+
+    });
+
+
+    // CHARACTER COUNTER
+    const messageInput = document.getElementById("messageInput");
+    const charCount = document.getElementById("charCount");
+
+    messageInput.addEventListener("input", function() {
+        charCount.textContent = Array.from(this.value).length;
+    });
+
+
+    // ENCODE AND DOWNLOAD
+    const encodeForm = document.getElementById("encodeForm");
+    const hideButton = document.getElementById("hideButton");
+    const successBox = document.getElementById("successBox");
+    const downloadButton = document.getElementById("downloadButton");
+    const errorMessage = document.getElementById("errorMessage");
+
+    let downloadURL = null;
+
+    encodeForm.addEventListener("submit", async function(event) {
+
+        event.preventDefault();
+
+        successBox.style.display = "none";
+        errorMessage.style.display = "none";
+
+        hideButton.disabled = true;
+        hideButton.textContent = "ENCODING...";
+
+        try {
+
+            const response = await fetch("/encode", {
+                method: "POST",
+                body: new FormData(encodeForm)
+            });
+
+            if (!response.ok) {
+                throw new Error("Encoding failed. Please try again.");
+            }
+
+            const contentType = response.headers.get("content-type") || "";
+
+            if (!contentType.includes("image/png")) {
+                throw new Error("Could not encode image. Check your image and message.");
+            }
+
+            const blob = await response.blob();
+
+            if (downloadURL) {
+                URL.revokeObjectURL(downloadURL);
+            }
+
+            downloadURL = URL.createObjectURL(blob);
+
+            downloadButton.href = downloadURL;
+            downloadButton.download = "secret_image.png";
+
+            successBox.style.display = "block";
+
+            // Show success message and manual download button
+            successBox.style.display = "block";
+
+        } catch (error) {
+
+            errorMessage.textContent = error.message;
+            errorMessage.style.display = "block";
+
+        } finally {
+
+            hideButton.disabled = false;
+            hideButton.textContent = "HIDE MESSAGE";
+
+        }
+
+    });
+
+</script>
+
+</body>
+</html>
